@@ -7,9 +7,13 @@
 <meta name="theme-color" content="#070b18">
 <title>A Little World Called Malak</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
 :root {
   --night:#070b18;
   --navy:#111b35;
@@ -18,9 +22,9 @@
   --lavender:#b9add8;
 }
 
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 
-html { scroll-behavior:smooth; }
+html {scroll-behavior:smooth}
 
 body {
   margin:0;
@@ -30,9 +34,8 @@ body {
   overflow-x:hidden;
 }
 
-button,input { font:inherit; }
-
-button { cursor:pointer; }
+button,input {font:inherit}
+button {cursor:pointer}
 
 #stars {
   position:fixed;
@@ -50,8 +53,8 @@ button { cursor:pointer; }
 }
 
 @keyframes twinkle {
-  from { opacity:.35; }
-  to { opacity:1; }
+  from {opacity:.35}
+  to {opacity:1}
 }
 
 nav {
@@ -78,13 +81,10 @@ nav {
   text-transform:uppercase;
 }
 
-main {
-  position:relative;
-  z-index:1;
-}
+main {position:relative;z-index:1}
 
 .scene {
-  min-height:80vh;
+  min-height:85vh;
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -142,76 +142,27 @@ main {
   transform:translateY(-3px);
 }
 
-.hidden { display:none !important; }
+.hidden {display:none !important}
 
-/* Cinematic journey */
+/* CINEMATIC JOURNEY */
 
 #journey {
-  min-height:90vh;
+  min-height:100vh;
   position:relative;
-}
-
-.space {
-  position:relative;
-  width:100%;
-  height:320px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.earth {
-  width:190px;
-  height:190px;
-  border-radius:50%;
+  padding:35px 15px 55px;
   background:
-    radial-gradient(ellipse at 30% 35%,#5b9d9b 0 8%,transparent 9%),
-    radial-gradient(ellipse at 65% 58%,#527e68 0 14%,transparent 15%),
-    radial-gradient(ellipse at 38% 70%,#759b77 0 12%,transparent 13%),
-    radial-gradient(circle at 35% 30%,#8ac2d2,#245b85 45%,#101d40 78%);
-  box-shadow:0 0 35px #6d9cc855,0 0 100px #647fba33;
-  opacity:0;
-  transform:scale(.18);
+    radial-gradient(ellipse at 50% 45%,#17294d 0%,#080d20 48%,#03050d 100%);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
 }
 
-#journey.playing .earth {
-  animation:earthApproach 8s ease-in-out forwards;
-}
-
-@keyframes earthApproach {
-  0% { opacity:0; transform:scale(.18); }
-  20% { opacity:1; transform:scale(.35); }
-  55% { opacity:1; transform:scale(.8); }
-  100% { opacity:1; transform:scale(1.3); }
-}
-
-.journey-copy {
-  min-height:145px;
-  max-width:650px;
-}
-
-.journey-copy h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-weight:400;
-  font-size:clamp(28px,6vw,45px);
-  color:var(--gold);
-}
-
-.journey-copy p {
-  font-size:17px;
-}
-
-#locationLine {
-  color:var(--gold);
-  letter-spacing:2px;
-  font-size:13px;
-  text-transform:uppercase;
-}
-
-#dateLine {
-  color:#c5bdc9;
-  font-size:13px;
-  letter-spacing:3px;
+#journey .eyebrow {
+  position:relative;
+  z-index:3;
+  margin-top:20px;
 }
 
 .skip {
@@ -224,9 +175,202 @@ main {
   padding:9px 15px;
   border-radius:25px;
   font-size:10px;
+  z-index:8;
 }
 
-/* Puzzle */
+.space {
+  position:relative;
+  width:100%;
+  height:390px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:900px;
+  transition:height 2s;
+}
+
+.solar-system {
+  position:absolute;
+  width:300px;
+  height:300px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 2s,transform 3s;
+}
+
+.sun {
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff7c5 0%,#ffca62 35%,#e87932 75%);
+  box-shadow:0 0 35px #ffbd55,0 0 90px #e88a3888;
+  animation:sunPulse 4s infinite alternate;
+}
+
+@keyframes sunPulse {
+  from {box-shadow:0 0 30px #ffbd55,0 0 65px #e88a3866}
+  to {box-shadow:0 0 45px #ffdf8a,0 0 120px #e88a38aa}
+}
+
+.orbit {
+  position:absolute;
+  border:1px solid #ffffff35;
+  border-radius:50%;
+  animation:orbit 12s linear infinite;
+}
+
+.orbit.one {width:125px;height:125px}
+.orbit.two {width:195px;height:195px;animation-duration:19s}
+.orbit.three {width:270px;height:270px;animation-duration:28s}
+
+.orbit::after {
+  content:"";
+  position:absolute;
+  width:12px;
+  height:12px;
+  top:50%;
+  right:-6px;
+  border-radius:50%;
+  background:#b5d8e8;
+  box-shadow:0 0 14px #9dc8ff;
+}
+
+.orbit.two::after {
+  background:#d8a77b;
+  width:17px;
+  height:17px;
+}
+
+.orbit.three::after {
+  background:#6aa9d1;
+  width:23px;
+  height:23px;
+}
+
+@keyframes orbit {
+  from {transform:rotate(0deg)}
+  to {transform:rotate(360deg)}
+}
+
+.earth {
+  position:absolute;
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  opacity:0;
+  transform:scale(.1);
+  background:
+    radial-gradient(ellipse at 30% 35%,#82a77a 0 13%,transparent 14%),
+    radial-gradient(ellipse at 65% 58%,#8b9d68 0 15%,transparent 16%),
+    radial-gradient(ellipse at 38% 70%,#71936d 0 12%,transparent 13%),
+    radial-gradient(circle at 35% 30%,#8bc8df,#286b9e 48%,#07132d 80%);
+  box-shadow:
+    inset -30px -15px 45px #000b,
+    0 0 35px #73b9ed88,
+    0 0 100px #4c8bc566;
+}
+
+#journey.earth-phase .solar-system {
+  opacity:0;
+  transform:scale(2.5);
+}
+
+#journey.earth-phase .earth {
+  animation:earthReveal 4s ease forwards;
+}
+
+@keyframes earthReveal {
+  0% {opacity:0;transform:scale(.1)}
+  30% {opacity:1;transform:scale(.35)}
+  100% {opacity:1;transform:scale(1.15)}
+}
+
+.journey-copy {
+  position:relative;
+  z-index:3;
+  min-height:145px;
+  max-width:700px;
+  margin:0 auto;
+  text-align:center;
+  padding:0 12px;
+}
+
+.journey-copy h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  font-size:clamp(30px,7vw,54px);
+  color:var(--gold);
+  margin:15px 0;
+}
+
+.journey-copy p {
+  color:#d0c9da;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  line-height:1.6;
+}
+
+#locationLine {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:13px;
+  margin-top:12px;
+}
+
+#dateLine {
+  color:#e4d8c4;
+  letter-spacing:4px;
+  font-size:13px;
+  margin-top:10px;
+}
+
+#realMap {
+  position:relative;
+  z-index:2;
+  width:min(900px,94vw);
+  height:0;
+  margin:0 auto;
+  border-radius:18px;
+  opacity:0;
+  overflow:hidden;
+  transition:height 2s,opacity 2s;
+  border:1px solid #e8c98e66;
+  box-shadow:0 0 55px #426b9a44;
+  background:#111b35;
+}
+
+#journey.map-phase #realMap {
+  height:350px;
+  opacity:1;
+}
+
+#journey.map-phase .space {
+  height:35px;
+}
+
+#journey.map-phase .solar-system,
+#journey.map-phase .earth {
+  opacity:0;
+}
+
+#continueBtn {margin:20px auto 0}
+
+#journey.final-scene {
+  background:
+    radial-gradient(ellipse at 50% 50%,#34415e 0%,#111a31 45%,#03050d 100%);
+}
+
+#journey.final-scene .journey-copy h2 {
+  animation:finalGlow 3s infinite alternate;
+}
+
+@keyframes finalGlow {
+  from {text-shadow:0 0 10px #e8c98e44}
+  to {text-shadow:0 0 35px #e8c98eaa}
+}
+
+/* PUZZLE */
 
 .puzzle-section {
   padding:85px 6%;
@@ -262,7 +406,7 @@ main {
   margin:12px;
 }
 
-.upload-label input { display:none; }
+.upload-label input {display:none}
 
 #photoName {
   color:#a9a4b7;
@@ -308,7 +452,7 @@ main {
   min-height:35px;
 }
 
-/* Planet map */
+/* PLANETS */
 
 #universe {
   padding:85px 6% 100px;
@@ -332,9 +476,7 @@ main {
   transition:.3s;
 }
 
-.planet:hover {
-  transform:translateY(-8px);
-}
+.planet:hover {transform:translateY(-8px)}
 
 .planet-ball {
   display:flex;
@@ -386,10 +528,12 @@ main {
   font-size:10px;
 }
 
+/* MODAL */
+
 .modal {
   display:none;
   position:fixed;
-  z-index:5;
+  z-index:10;
   inset:0;
   background:#030611eF;
   backdrop-filter:blur(12px);
@@ -398,7 +542,7 @@ main {
   padding:22px;
 }
 
-.modal.show { display:flex; }
+.modal.show {display:flex}
 
 .modal-box {
   max-width:430px;
@@ -436,11 +580,12 @@ footer {
 }
 
 @media(max-width:520px) {
-  nav { padding:18px 5%; }
-  .nav-note { font-size:8px; }
-  .planet-grid { grid-template-columns:repeat(2,1fr); }
-  .planet-ball { width:85px;height:85px; }
-  .space { height:270px; }
+  nav {padding:18px 5%}
+  .nav-note {font-size:8px}
+  .planet-grid {grid-template-columns:repeat(2,1fr)}
+  .planet-ball {width:85px;height:85px}
+  .space {height:300px}
+  #journey.map-phase #realMap {height:300px}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -467,27 +612,47 @@ footer {
   <div class="eyebrow">A little place in the universe</div>
   <h1>A Little World <em>Called Malak</em></h1>
   <p>Welcome to a universe that exists nowhere else.</p>
-  <button class="primary-btn" onclick="startJourney()">Begin the journey ✧</button>
+  <button class="primary-btn" onclick="startJourney()">
+    Begin the journey ✧
+  </button>
 </section>
 
 <section class="scene hidden" id="journey">
+
   <button class="skip" onclick="finishJourney()">Skip intro</button>
-  <div class="eyebrow">Somewhere in the universe</div>
+
+  <div class="eyebrow" id="stageLabel">A universe of stars</div>
+
   <div class="space">
+    <div class="solar-system">
+      <div class="sun"></div>
+      <div class="orbit one"></div>
+      <div class="orbit two"></div>
+      <div class="orbit three"></div>
+    </div>
     <div class="earth"></div>
   </div>
+
+  <div id="realMap"></div>
+
   <div class="journey-copy">
-    <h2 id="journeyTitle">A tiny blue world...</h2>
-    <p id="journeyText">A little closer. A little further into the story.</p>
+    <h2 id="journeyTitle">Beyond the stars...</h2>
+    <p id="journeyText">Among galaxies, stars and endless possibilities.</p>
     <div id="locationLine"></div>
     <div id="dateLine"></div>
   </div>
-  <button class="primary-btn hidden" id="continueBtn" onclick="finishJourney()">Continue ✧</button>
+
+  <button class="primary-btn hidden" id="continueBtn"
+    onclick="finishJourney()">
+    Enter Her Universe ✧
+  </button>
+
 </section>
 
 <section class="puzzle-section hidden" id="puzzleSection">
   <div class="eyebrow">The moment this universe began</div>
   <h2 class="section-title">The Puzzle of Malak</h2>
+
   <p class="section-subtitle">
     Somewhere in this universe, on April 8th, 2010,
     a little universe of her own began.
@@ -503,16 +668,20 @@ footer {
     <input type="file" id="photoInput" accept="image/*">
   </label>
 
-  <div id="photoName">Your chosen photo stays in this browser session.</div>
+  <div id="photoName">
+    Your chosen photo stays in this browser session.
+  </div>
 
   <div id="puzzle" class="hidden"></div>
   <div id="puzzleMessage"></div>
 
-  <button class="primary-btn hidden" id="assembleBtn" onclick="assemblePuzzle()">
+  <button class="primary-btn hidden" id="assembleBtn"
+    onclick="assemblePuzzle()">
     Let the pieces find their place
   </button>
 
-  <button class="primary-btn hidden" id="revealBtn" onclick="revealUniverse()">
+  <button class="primary-btn hidden" id="revealBtn"
+    onclick="revealUniverse()">
     Discover her universe ✦
   </button>
 </section>
@@ -520,6 +689,7 @@ footer {
 <section id="universe" class="hidden">
   <div class="eyebrow">A galaxy of little wonders</div>
   <h2 class="section-title">Welcome to Her Universe</h2>
+
   <p class="section-subtitle">
     Take your time, wander around, and discover
     the little things that make it yours.
@@ -589,71 +759,152 @@ footer {
     <div style="font-size:35px">✧</div>
     <h2 id="modalTitle"></h2>
     <p id="modalText"></p>
-    <button class="primary-btn" onclick="closeModal()">Return to the stars</button>
+    <button class="primary-btn" onclick="closeModal()">
+      Return to the stars
+    </button>
   </div>
 </div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 const $ = id => document.getElementById(id);
 
 let chosenPhoto = null;
 let photoURL = null;
+let cinematicMap = null;
+let journeyTimers = [];
+
+function clearJourneyTimers() {
+  journeyTimers.forEach(clearTimeout);
+  journeyTimers = [];
+}
+
+function later(fn,delay) {
+  journeyTimers.push(setTimeout(fn,delay));
+}
 
 function startJourney() {
+  clearJourneyTimers();
+
   $('welcome').classList.add('hidden');
   $('journey').classList.remove('hidden');
-  $('journey').classList.add('playing');
+  $('journey').classList.remove(
+    'earth-phase','map-phase','final-scene'
+  );
 
-  const scenes = [
-    {
-      time:0,
-      title:'A tiny blue world...',
-      text:'Somewhere among billions of stars, a little journey begins.',
-      place:'',
-      date:''
-    },
-    {
-      time:2500,
-      title:'Asia',
-      text:'Across oceans and continents, the camera keeps travelling.',
-      place:'THE CONTINENT OF ASIA',
-      date:''
-    },
-    {
-      time:5000,
-      title:'Saudi Arabia',
-      text:'A little closer to the place where this story began.',
-      place:'SAUDI ARABIA',
-      date:''
-    },
-    {
-      time:7500,
-      title:'Riyadh, Saudi Arabia',
-      text:'Somewhere in this city, a little universe of her own began.',
-      place:'RIYADH, SAUDI ARABIA',
-      date:'APRIL 8TH, 2010'
+  $('stageLabel').textContent = 'A universe of stars';
+  $('journeyTitle').textContent = 'Beyond the stars...';
+  $('journeyText').textContent =
+    'Among galaxies, stars and endless possibilities.';
+  $('locationLine').textContent = '';
+  $('dateLine').textContent = '';
+  $('continueBtn').classList.add('hidden');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  later(() => {
+    $('stageLabel').textContent = 'A solar system of wonders';
+    $('journeyTitle').textContent = 'The Solar System';
+    $('journeyText').textContent =
+      'Among all these worlds, one little blue planet is waiting.';
+  },3000);
+
+  later(() => {
+    $('journey').classList.add('earth-phase');
+    $('stageLabel').textContent = 'Our home';
+    $('journeyTitle').textContent = 'Planet Earth';
+    $('journeyText').textContent =
+      'Somewhere on this beautiful blue planet...';
+  },6500);
+
+  later(() => {
+    $('journey').classList.add('map-phase');
+    $('stageLabel').textContent = 'A journey across the world';
+    $('journeyTitle').textContent = 'Across the continents';
+    $('journeyText').textContent =
+      'The camera travels closer to the place where this story began.';
+
+    if (!cinematicMap) {
+      cinematicMap = L.map('realMap',{
+        zoomControl:false,
+        attributionControl:true,
+        scrollWheelZoom:false,
+        dragging:false,
+        doubleClickZoom:false,
+        touchZoom:false
+      }).setView([20,25],2);
+
+      L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        {
+          attribution:'Imagery © Esri, Maxar, Earthstar Geographics',
+          maxZoom:18
+        }
+      ).addTo(cinematicMap);
     }
-  ];
 
-  scenes.forEach(scene => {
-    setTimeout(() => {
-      $('journeyTitle').textContent = scene.title;
-      $('journeyText').textContent = scene.text;
-      $('locationLine').textContent = scene.place;
-      $('dateLine').textContent = scene.date;
-    },scene.time);
-  });
+    setTimeout(() => cinematicMap.invalidateSize(),700);
 
-  setTimeout(() => {
+    cinematicMap.flyTo([30,70],3,{
+      duration:5,
+      easeLinearity:.2
+    });
+  },9500);
+
+  later(() => {
+    $('journeyTitle').textContent = 'Asia';
+    $('journeyText').textContent =
+      'A continent full of stories, places and possibilities.';
+    $('locationLine').textContent = 'THE CONTINENT OF ASIA';
+
+    cinematicMap.flyTo([30,75],4,{
+      duration:5,
+      easeLinearity:.2
+    });
+  },14000);
+
+  later(() => {
+    $('journeyTitle').textContent = 'Saudi Arabia';
+    $('journeyText').textContent =
+      'A little closer to the beginning of this story.';
+    $('locationLine').textContent = 'SAUDI ARABIA';
+
+    cinematicMap.flyTo([23.8,45],6,{
+      duration:5,
+      easeLinearity:.2
+    });
+  },19500);
+
+  later(() => {
+    $('journeyTitle').textContent = 'Riyadh, Saudi Arabia';
+    $('journeyText').textContent =
+      'Somewhere in this city, a little universe of her own began.';
+    $('locationLine').textContent = 'RIYADH, SAUDI ARABIA';
+    $('dateLine').textContent = 'APRIL 8TH, 2010';
+    $('journey').classList.add('final-scene');
+
+    cinematicMap.flyTo([24.7136,46.6753],11,{
+      duration:6,
+      easeLinearity:.2
+    });
+  },25000);
+
+  later(() => {
     $('continueBtn').classList.remove('hidden');
-  },9000);
+  },32500);
 }
 
 function finishJourney() {
+  clearJourneyTimers();
+
   $('journey').classList.add('hidden');
   $('puzzleSection').classList.remove('hidden');
+
   $('puzzleSection').scrollIntoView({behavior:'smooth'});
 }
+
+/* PHOTO PUZZLE */
 
 $('photoInput').addEventListener('change',event => {
   const file = event.target.files[0];
@@ -676,32 +927,45 @@ $('photoInput').addEventListener('change',event => {
   $('revealBtn').classList.add('hidden');
   $('assembleBtn').classList.remove('hidden');
 
-  for (let i=0; i<16; i++) {
+  for (let i=0;i<16;i++) {
     const piece = document.createElement('div');
     piece.className = 'piece';
 
-    const col = i % 4;
-    const row = Math.floor(i / 4);
+    const col = i%4;
+    const row = Math.floor(i/4);
 
     piece.style.backgroundImage = `url("${photoURL}")`;
     piece.style.backgroundSize = '400% 400%';
-    piece.style.backgroundPosition = `${col*100/3}% ${row*100/3}%`;
-    piece.style.setProperty('--x',`${(Math.random()-.5)*260}px`);
-    piece.style.setProperty('--y',`${(Math.random()-.5)*260}px`);
-    piece.style.setProperty('--r',`${(Math.random()-.5)*100}deg`);
+    piece.style.backgroundPosition =
+      `${col*100/3}% ${row*100/3}%`;
+
+    piece.style.setProperty(
+      '--x',`${(Math.random()-.5)*260}px`
+    );
+    piece.style.setProperty(
+      '--y',`${(Math.random()-.5)*260}px`
+    );
+    piece.style.setProperty(
+      '--r',`${(Math.random()-.5)*100}deg`
+    );
+
     piece.style.transitionDelay = `${Math.random()*.8}s`;
 
     $('puzzle').appendChild(piece);
   }
 
-  $('puzzle').scrollIntoView({behavior:'smooth',block:'center'});
+  $('puzzle').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
 });
 
 function assemblePuzzle() {
   if (!chosenPhoto) return;
 
   $('assembleBtn').classList.add('hidden');
-  $('puzzleMessage').textContent = 'The little pieces are finding their place...';
+  $('puzzleMessage').textContent =
+    'The little pieces are finding their place...';
 
   requestAnimationFrame(() => {
     $('puzzle').classList.add('assembling');
@@ -718,8 +982,11 @@ function assemblePuzzle() {
 function revealUniverse() {
   $('puzzleSection').classList.add('hidden');
   $('universe').classList.remove('hidden');
+
   $('universe').scrollIntoView({behavior:'smooth'});
 }
+
+/* PLANET WINDOWS */
 
 function openPlanet(title,text) {
   $('modalTitle').textContent = title;
@@ -736,8 +1003,10 @@ function outsideClose(event) {
 }
 
 window.addEventListener('pagehide',() => {
+  clearJourneyTimers();
   if (photoURL) URL.revokeObjectURL(photoURL);
 });
 </script>
+
 </body>
 </html>
