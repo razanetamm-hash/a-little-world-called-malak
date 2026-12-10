@@ -296,7 +296,7 @@ function orientEarthTo(lat,lon,duration,callback){
  }
  requestAnimationFrame(frame);
 }
-
+ 
 function startJourney(){
  if(introDone)return;
  solarPlanets.forEach(p=>{
@@ -479,7 +479,7 @@ $('enterUniverse').addEventListener('click',()=>{
  $('enterUniverse').style.display='none';
  startWorlds();
 });
-
+ 
 // Load Leaflet for the satellite map.
 const leafletReady = new Promise(resolve=>{
  if(window.L){resolve();return;}
@@ -698,7 +698,7 @@ function moveWorldCamera(destination,target,duration,callback){
  }
  requestAnimationFrame(frame);
 }
-
+ 
 function openWorld(index){
  if(cameraBusy || discovered.has(index))return;
  cameraBusy=true;
