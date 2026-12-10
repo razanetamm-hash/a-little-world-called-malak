@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070711">
+<title>A Little World Called Malak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#070711;--lav:#d9c8f1;--muted:#b9b0c9;--gold:#e9c995}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--night);color:#fff;font-family:'DM Sans',sans-serif}button{font:inherit;color:inherit;cursor:pointer} .screen{position:fixed;inset:0;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#19152b,#080811 58%,#030308)}.screen.active{display:block}.canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro-copy{position:absolute;z-index:2;top:8%;left:5%;right:5%;text-align:center;pointer-events:none}.eyebrow,.micro{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#c7b6e2}.intro-copy h1,.photo-title,.universe-title h2,.world-modal h2,.final h2{font:400 clamp(36px,7vw,68px)/1.05 'Cormorant Garamond',serif;margin:13px 0}.intro-copy p,.subline{font-size:10px;letter-spacing:3px;color:#c3bbd2}.hint{position:absolute;bottom:8%;left:0;right:0;text-align:center;color:#b8aec8;font-size:9px;letter-spacing:3px;z-index:2}.pill{border:1px solid #ffffff55;background:#ffffff0c;border-radius:30px;padding:12px 18px;font-size:9px;letter-spacing:2px;backdrop-filter:blur(8px)}#skip{position:absolute;z-index:5;right:18px;bottom:18px}
+#mapScreen{background:#10131a}.map-top{position:absolute;z-index:3;top:22px;left:0;right:0;text-align:center;text-shadow:0 2px 10px #000}.map-top h2{font:400 34px 'Cormorant Garamond',serif;margin:0}.map-top p{font-size:9px;letter-spacing:3px}.map-stage{position:absolute;inset:0;background:linear-gradient(135deg,#182a29,#31372d 45%,#171d22);overflow:hidden}.map-stage:before,.map-stage:after{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(25deg,transparent 0 34px,#a6a18b22 35px 38px,transparent 39px 75px);transform:rotate(-12deg)}.map-stage:after{background:repeating-linear-gradient(110deg,transparent 0 55px,#d7d1ae20 56px 59px,transparent 60px 110px);transform:rotate(8deg)}#mapTiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,256px);grid-template-rows:repeat(5,256px);justify-content:center;align-content:center;opacity:0;transition:opacity 1.2s;transform:scale(1.05)}#mapTiles img{width:256px;height:256px;object-fit:cover}#mapTiles.ready{opacity:1}.map-caption{position:absolute;z-index:4;bottom:12%;left:0;right:0;text-align:center;font-size:10px;letter-spacing:4px;text-shadow:0 2px 8px #000}.map-pin{position:absolute;z-index:4;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px #fff4,0 0 25px #fff;transform:translate(-50%,-50%)}
+#photoScreen{align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}#photoScreen.active{display:flex}.photo-title{margin:0 0 8px}.photo-sub{font-size:9px;letter-spacing:3px;color:#b9b0c9;margin:0 0 26px}#puzzle{width:min(78vw,360px);aspect-ratio:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:2px}.piece{background-image:url('malak.jpg');background-size:500% 500%;opacity:0;transform:rotateY(80deg) scale(.7);transition:opacity .65s,transform .8s cubic-bezier(.2,.8,.2,1);border:1px solid #ffffff20}.piece.show{opacity:1;transform:rotateY(0) scale(1)}#malakName{font:400 clamp(42px,10vw,76px) 'Cormorant Garamond',serif;letter-spacing:12px;margin:22px 0 5px;color:#f4e9ff;text-shadow:0 0 25px #d8b8ff;opacity:0;transition:opacity 1.8s}#malakName.show{opacity:1}#enterUniverse{margin-top:18px;opacity:0;pointer-events:none;transition:opacity 1.2s}#enterUniverse.show{opacity:1;pointer-events:auto}
+#universeScreen{background:radial-gradient(ellipse at center,#17142b,#05050d 72%)}.universe-title{position:absolute;z-index:2;top:18px;left:0;right:0;text-align:center;pointer-events:none}.universe-title h2{font-size:clamp(32px,6vw,48px);margin:0}.universe-title p{font-size:9px;letter-spacing:4px;color:#c1b5d1}.world-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#c5bdd3;font-size:9px;letter-spacing:2px;pointer-events:none}.world-modal,.final{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#28213d,#080711 75%);opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}.world-modal.show,.final.show{opacity:1;visibility:visible}.modal-inner{max-width:540px}.world-modal h2{font-size:clamp(42px,9vw,72px);margin:15px 0}.world-modal .description,.final p{font:italic 20px/1.65 'Cormorant Garamond',serif;color:#ded4e8}.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}.final h2{font-size:clamp(38px,8vw,68px)}.final p{font-size:21px}.toast{position:fixed;z-index:8;top:18px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:2px;color:#e5d8f3;background:#ffffff12;border:1px solid #ffffff22;border-radius:20px;padding:9px 14px;opacity:0;transition:opacity .3s;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:600px){.intro-copy{top:12%}.intro-copy p{font-size:9px}.map-top h2{font-size:29px}#puzzle{width:min(84vw,340px)}.world-modal .description{font-size:18px}}
+</style>
+</head>
+<body>
+<section id="spaceScreen" class="screen active">
+ <canvas id="spaceCanvas" class="canvas"></canvas>
+ <div class="intro-copy"><div class="eyebrow">A journey through the universe</div><h1 id="introTitle">Somewhere in the stars...</h1><p id="introSubtitle">THERE IS A LITTLE WORLD CALLED MALAK</p></div>
+ <div class="hint" id="introHint">A LITTLE JOURNEY IS ABOUT TO BEGIN</div><button class="pill" id="skip">SKIP INTRO</button>
+</section>
+<section id="mapScreen" class="screen">
+ <div class="map-stage"><div id="mapTiles"></div><div class="map-pin"></div></div>
+ <div class="map-top"><h2 id="mapTitle">A place on Earth</h2><p id="mapSubtitle">SOMEWHERE IN ASIA</p></div>
+ <div class="map-caption" id="mapCaption">FINDING A PLACE CALLED HOME</div>
+</section>
+<section id="photoScreen" class="screen">
+ <h1 class="photo-title">And here she is...</h1><p class="photo-sub">A LITTLE UNIVERSE OF HER OWN</p>
+ <div id="puzzle" aria-label="Photo puzzle"></div><div id="malakName">MALAK</div>
+ <button class="pill" id="enterUniverse">ENTER HER LITTLE UNIVERSE ✧</button>
+</section>
+<section id="universeScreen" class="screen">
+ <canvas id="worldCanvas" class="canvas"></canvas>
+ <div class="universe-title"><h2>Her Little Universe</h2><p>TWELVE WORLDS · ONE CONSTELLATION</p></div>
+ <div class="world-hint">TAP A WORLD TO DISCOVER IT</div>
+</section>
+<div id="worldModal" class="world-modal"><div class="modal-inner"><div class="micro" id="worldNumber">WORLD 01</div><h2 id="worldTitle">Autumn</h2><p class="description" id="worldDescription"></p><div class="modal-actions"><button class="pill" id="returnOrbit">RETURN TO HER UNIVERSE</button><button class="pill" id="nextWorld">NEXT WORLD</button></div></div></div>
+<div id="finalMessage" class="final"><div><div class="micro">A constellation made of little things</div><h2>The Malak Constellation</h2><p>Some stars shine alone.<br>Yours became a whole constellation.</p><button class="pill" id="finishButton">RETURN TO THE BEGINNING</button></div></div>
+<div id="toast" class="toast"></div>
+<script>
+'use strict';
+// -------------------- Shared helpers --------------------
+const $=id=>document.getElementById(id);
+const screens=['spaceScreen','mapScreen','photoScreen','universeScreen'];
+function showScreen(id){screens.forEach(s=>$(s).classList.toggle('active',s===id));}
+function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+let journeyStarted=false, journeyFinished=false, photoStarted=false, universeStarted=false;
+let spaceFrame=0, worldFrame=0, resizeTimer;
+
+// -------------------- Space and solar system canvas --------------------
+const spaceCanvas=$('spaceCanvas'), spaceCtx=spaceCanvas.getContext('2d');
+let sw=0,sh=0,stars=[],planetAngle=0,earthProgress=0,earthTexture=null,earthTextureReady=false;
+function resize(){sw=spaceCanvas.width=Math.floor(innerWidth*devicePixelRatio);sh=spaceCanvas.height=Math.floor(innerHeight*devicePixelRatio);spaceCanvas.style.width=innerWidth+'px';spaceCanvas.style.height=innerHeight+'px';spaceCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:240},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random()*.7+.2,s:Math.random()*.25+.04}));resizeWorldCanvas();}
+function loadEarthTexture(){earthTexture=new Image();earthTexture.crossOrigin='anonymous';earthTexture.onload=()=>earthTextureReady=true;earthTexture.onerror=()=>earthTextureReady=false;earthTexture.src='https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg';}
+function drawSpace(){const w=innerWidth,h=innerHeight;spaceCtx.clearRect(0,0,w,h);const bg=spaceCtx.createRadialGradient(w*.5,h*.48,5,w*.5,h*.48,Math.max(w,h)*.75);bg.addColorStop(0,'#17152b');bg.addColorStop(.55,'#090916');bg.addColorStop(1,'#020208');spaceCtx.fillStyle=bg;spaceCtx.fillRect(0,0,w,h);
+ stars.forEach(s=>{s.a+=s.s*.012;spaceCtx.globalAlpha=.35+Math.abs(Math.sin(s.a))*.65;spaceCtx.fillStyle='#fff';spaceCtx.beginPath();spaceCtx.arc(s.x,s.y,s.r,0,Math.PI*2);spaceCtx.fill();});spaceCtx.globalAlpha=1;
+ const cx=w*.5,cy=h*.55,scale=Math.min(w,h)/760;
+ if(!journeyStarted){const sunR=15*scale;const glow=spaceCtx.createRadialGradient(cx,cy,2,cx,cy,55*scale);glow.addColorStop(0,'#ffe7ae');glow.addColorStop(.25,'#f6a94f88');glow.addColorStop(1,'#f6a94f00');spaceCtx.fillStyle=glow;spaceCtx.beginPath();spaceCtx.arc(cx,cy,55*scale,0,Math.PI*2);spaceCtx.fill();spaceCtx.fillStyle='#ffd18a';spaceCtx.beginPath();spaceCtx.arc(cx,cy,sunR,0,Math.PI*2);spaceCtx.fill();
+ const planets=[['#aaa39a',.32,45],['#d8b17a',.55,67],['#3984c9',.68,95],['#bb674e',.48,123],['#d8b995',1.25,163],['#d8c59d',1.05,205],['#8ed4d6',.8,245],['#456bd0',.78,280]];
+ planets.forEach((p,i)=>{const orbit=p[2]*scale;spaceCtx.strokeStyle='#ffffff24';spaceCtx.lineWidth=1;spaceCtx.beginPath();spaceCtx.ellipse(cx,cy,orbit,orbit*.43,-.08,0,Math.PI*2);spaceCtx.stroke();const a=planetAngle*(i%2?-.6:1)+i*.79;const x=cx+Math.cos(a)*orbit,y=cy+Math.sin(a)*orbit*.43;spaceCtx.fillStyle=p[0];spaceCtx.beginPath();spaceCtx.arc(x,y,p[1]*scale*5,0,Math.PI*2);spaceCtx.fill();if(i===5){spaceCtx.strokeStyle='#e4d5b6aa';spaceCtx.lineWidth=2;spaceCtx.beginPath();spaceCtx.ellipse(x,y,p[1]*scale*8,p[1]*scale*3,-.4,0,Math.PI*2);spaceCtx.stroke();}});
+ } else {drawEarth(cx,cy,Math.min(w,h)*.29,earthProgress);}
+ planetAngle+=.0018;spaceFrame=requestAnimationFrame(drawSpace);}
+function drawEarth(cx,cy,r,progress){const reveal=Math.min(1,progress);spaceCtx.save();spaceCtx.translate(cx,cy);spaceCtx.scale(reveal,reveal);const glow=spaceCtx.createRadialGradient(0,0,r*.75,0,0,r*1.35);glow.addColorStop(0,'#70b9ff33');glow.addColorStop(1,'#70b9ff00');spaceCtx.fillStyle=glow;spaceCtx.beginPath();spaceCtx.arc(0,0,r*1.35,0,Math.PI*2);spaceCtx.fill();spaceCtx.beginPath();spaceCtx.arc(0,0,r,0,Math.PI*2);spaceCtx.clip();const ocean=spaceCtx.createLinearGradient(-r,-r,r,r);ocean.addColorStop(0,'#123b72');ocean.addColorStop(.5,'#287bb4');ocean.addColorStop(1,'#071e48');spaceCtx.fillStyle=ocean;spaceCtx.fillRect(-r,-r,2*r,2*r);
+ if(earthTextureReady){const tw=earthTexture.width,th=earthTexture.height;const cropW=tw*.42;const offset=(planetAngle*30)%tw;spaceCtx.globalAlpha=.96;spaceCtx.drawImage(earthTexture,Math.max(0,Math.min(tw-cropW,tw*.29+offset*.05)),0,cropW,th,-r,-r,2*r,2*r);spaceCtx.globalAlpha=1;}else{drawContinents(r);}
+ const shade=spaceCtx.createLinearGradient(-r*.9,-r*.2,r,.2*r);shade.addColorStop(0,'#020817aa');shade.addColorStop(.48,'#00000000');shade.addColorStop(1,'#02081766');spaceCtx.fillStyle=shade;spaceCtx.fillRect(-r,-r,2*r,2*r);spaceCtx.restore();spaceCtx.strokeStyle='#8ccaffaa';spaceCtx.lineWidth=2;spaceCtx.beginPath();spaceCtx.arc(cx,cy,r,0,Math.PI*2);spaceCtx.stroke();}
+function drawContinents(r){spaceCtx.fillStyle='#5e9b70';const shapes=[[[-.72,-.3],[-.52,-.58],[-.25,-.48],[-.15,-.15],[-.36,.08],[-.47,.42],[-.67,.25]],[[-.08,-.58],[.15,-.64],[.42,-.44],[.36,-.18],[.13,-.1],[-.02,-.27]],[[.12,.04],[.48,-.02],[.66,.25],[.48,.5],[.19,.37]], [[-.12,.2],[.08,.28],[.16,.68],[-.03,.82],[-.23,.42]]];shapes.forEach(poly=>{spaceCtx.beginPath();poly.forEach((p,i)=>{const x=p[0]*r,y=p[1]*r;i?spaceCtx.lineTo(x,y):spaceCtx.moveTo(x,y)});spaceCtx.closePath();spaceCtx.fill();});}
+function animateValue(from,to,duration,update){return new Promise(resolve=>{const start=performance.now();function frame(now){const t=Math.min(1,(now-start)/duration),e=1-Math.pow(1-t,3);update(from+(to-from)*e);if(t<1)requestAnimationFrame(frame);else resolve();}requestAnimationFrame(frame);});}
+function startJourney(){if(journeyStarted)return;journeyStarted=true;$('skip').style.display='none';$('introTitle').textContent='Our little blue planet';$('introSubtitle').textContent='A WORLD FULL OF STORIES';animateValue(0,1,2600,v=>earthProgress=v).then(async()=>{ $('introTitle').textContent='A place on Earth';$('introSubtitle').textContent='SOMEWHERE IN ASIA';await wait(1800);startMapJourney();});}
+$('skip').addEventListener('click',()=>{if(journeyStarted)return;journeyStarted=true;$('skip').style.display='none';startMapJourney();});
+
+// -------------------- Riyadh map sequence --------------------
+function tileXY(lat,lon,z){const n=2**z,x=(lon+180)/360*n,rad=lat*Math.PI/180,y=(1-Math.asinh(Math.tan(rad))/Math.PI)/2*n;return{x,y};}
+function loadRiyadhTiles(){const z=13,center=tileXY(24.7136,46.6753,z),baseX=Math.floor(center.x),baseY=Math.floor(center.y),wrap=2**z;const holder=$('mapTiles');holder.innerHTML='';for(let dy=-2;dy<=2;dy++){for(let dx=-2;dx<=2;dx++){const img=document.createElement('img');const x=(baseX+dx+wrap)%wrap,y=baseY+dy;img.alt='';img.loading='eager';img.src=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;img.onerror=()=>{img.style.opacity='0';};holder.appendChild(img);}}setTimeout(()=>holder.classList.add('ready'),500);}
+async function startMapJourney(){showScreen('mapScreen');$('mapTiles').classList.remove('ready');const steps=[['The continent of Asia','SOMEWHERE IN ASIA','A CONTINENT OF STORIES'],['Saudi Arabia','THE ARABIAN PENINSULA','CLOSER TO THE PLACE'],['Riyadh, Saudi Arabia','APRIL 8TH, 2010','A LITTLE UNIVERSE BEGINS HERE']];for(let i=0;i<steps.length;i++){if(journeyFinished)return;$('mapTitle').textContent=steps[i][0];$('mapSubtitle').textContent=steps[i][1];$('mapCaption').textContent=steps[i][2];await wait(i===0?1800:2100);}loadRiyadhTiles();await wait(3200);startPhotoSequence();}
+
+// -------------------- Photo puzzle --------------------
+function startPhotoSequence(){if(photoStarted)return;photoStarted=true;showScreen('photoScreen');const puzzle=$('puzzle');puzzle.innerHTML='';for(let i=0;i<25;i++){const piece=document.createElement('div');piece.className='piece';const row=Math.floor(i/5),col=i%5;piece.style.backgroundPosition=`${col*25}% ${row*25}%`;piece.style.transitionDelay=(i*55)+'ms';puzzle.appendChild(piece);setTimeout(()=>piece.classList.add('show'),180+i*55);}setTimeout(()=>$('malakName').classList.add('show'),2200);setTimeout(()=>$('enterUniverse').classList.add('show'),3400);}
+
+// -------------------- Twelve worlds --------------------
+const worlds=[
+{name:'Autumn',description:'Your favorite season. A beautiful mixture of warmth and cold, golden leaves and quiet skies. A season that reminds me that change can be beautiful.',color:'#c87936',accent:'#f3b86b',kind:'leaves'},
+{name:'The Starry Night',description:'A sky filled with countless stars. A reminder that even in the darkest nights, there is always something beautiful shining above.',color:'#293d83',accent:'#9abaff',kind:'stars'},
+{name:'Aurora Borealis',description:'Dancing lights across a quiet northern sky. Rare, magical and impossible to forget. Some beauty does not need words.',color:'#328b83',accent:'#9af5d9',kind:'aurora'},
+{name:'Vanilla',description:'Soft, warm and comforting. A little reminder that the simplest things can leave the sweetest impression.',color:'#d6bd91',accent:'#ffedc9',kind:'vanilla'},
+{name:'Moonlight Sonata',description:'A world made of quiet melodies and feelings that words cannot always explain. Like a beautiful piece of music, some moments stay with us.',color:'#424b78',accent:'#c9d4ff',kind:'moon'},
+{name:'First Sunlight',description:'The first sunlight after a week of rain. A gentle reminder that difficult skies do not last forever, and that light always finds its way back.',color:'#d89b55',accent:'#ffe6a3',kind:'sun'},
+{name:'The Hidden Flower',description:'A rare flower that takes its time to open. Quietly growing, quietly becoming, until one day its beauty surprises everyone.',color:'#8b557c',accent:'#f0b6df',kind:'flower'},
+{name:'The Ocean',description:'A world of endless blue, living creatures and hidden wonders. Deep, curious and full of life.',color:'#176d9b',accent:'#7de4ef',kind:'ocean'},
+{name:'Reykjavik',description:'Cold skies, peaceful streets and warm lights in the windows. A place where winter feels like a story.',color:'#647c9c',accent:'#c6e2ff',kind:'ice'},
+{name:'A Poem',description:'A world made of words, thoughts and little details. Because sometimes a person feels like a poem that cannot be finished.',color:'#9d759c',accent:'#e9c6eb',kind:'poem'},
+{name:'The Garden',description:'A little garden for everything you love about nature, living things and the wonderful details people sometimes overlook.',color:'#467c55',accent:'#b5e5a1',kind:'garden'},
+{name:'Dawn',description:'The quiet moment between night and morning. A symbol of resilience, hope and the possibility of beginning again.',color:'#9b668e',accent:'#f5b9c9',kind:'dawn'}
+];
+const worldCanvas=$('worldCanvas'),worldCtx=worldCanvas.getContext('2d');let ww=0,wh=0,worldStars=[],worldNodes=[],worldAngle=0,selected=-1,discovered=new Set(),modalOpen=false;
+function resizeWorldCanvas(){if(!worldCanvas)return;ww=worldCanvas.width=Math.floor(innerWidth*devicePixelRatio);wh=worldCanvas.height=Math.floor(innerHeight*devicePixelRatio);worldCanvas.style.width=innerWidth+'px';worldCanvas.style.height=innerHeight+'px';worldCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);worldStars=Array.from({length:180},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+.3,a:Math.random()*6}));}
+function makeNodes(){worldNodes=[];const cx=innerWidth/2,cy=innerHeight/2;worlds.forEach((w,i)=>{const ring=Math.floor(i/4),slot=i%4,radius=Math.min(innerWidth,innerHeight)*([.18,.29,.4][ring]);const angle=slot*Math.PI/2+(ring%2)*.38;worldNodes.push({x:cx+Math.cos(angle)*radius,y:cy+Math.sin(angle)*radius*.66,r:Math.max(15,Math.min(23,innerWidth*.025)),world:i,phase:i*.8});});}
+function hexToRgb(hex){const n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];}
+function drawWorlds(){const w=innerWidth,h=innerHeight,cx=w/2,cy=h/2;worldCtx.clearRect(0,0,w,h);worldCtx.fillStyle='#070711';worldCtx.fillRect(0,0,w,h);const bg=worldCtx.createRadialGradient(cx,cy,5,cx,cy,Math.max(w,h)*.7);bg.addColorStop(0,'#211b38');bg.addColorStop(1,'#05050d');worldCtx.fillStyle=bg;worldCtx.fillRect(0,0,w,h);worldStars.forEach(s=>{worldCtx.globalAlpha=.3+Math.abs(Math.sin(s.a+worldAngle))*.5;worldCtx.fillStyle='#fff';worldCtx.beginPath();worldCtx.arc(s.x,s.y,s.r,0,Math.PI*2);worldCtx.fill();});worldCtx.globalAlpha=1;
+ const radii=[Math.min(w,h)*.18,Math.min(w,h)*.29,Math.min(w,h)*.4];radii.forEach((r,i)=>{worldCtx.strokeStyle='#ffffff20';worldCtx.lineWidth=1;worldCtx.beginPath();worldCtx.ellipse(cx,cy,r,r*.66,0,0,Math.PI*2);worldCtx.stroke();});
+ worldNodes.forEach(n=>{const ring=Math.floor(n.world/4),slot=n.world%4,base=slot*Math.PI/2+(ring%2)*.38+n.phase*.0;const a=base+worldAngle*(ring%2?-.18:.18);const radius=radii[ring];n.x=cx+Math.cos(a)*radius;n.y=cy+Math.sin(a)*radius*.66;});
+ // constellation links appear only after every world has been discovered
+ if(discovered.size===12){worldCtx.strokeStyle='#e6d4ffcc';worldCtx.lineWidth=1.3;for(let i=0;i<12;i++){const a=worldNodes[i],b=worldNodes[(i+1)%12];worldCtx.beginPath();worldCtx.moveTo(a.x,a.y);worldCtx.lineTo(b.x,b.y);worldCtx.stroke();}}
+ // central star
+ const starGlow=worldCtx.createRadialGradient(cx,cy,2,cx,cy,48);starGlow.addColorStop(0,'#fff4d4');starGlow.addColorStop(.2,'#e9c995aa');starGlow.addColorStop(1,'#e9c99500');worldCtx.fillStyle=starGlow;worldCtx.beginPath();worldCtx.arc(cx,cy,48,0,Math.PI*2);worldCtx.fill();worldCtx.fillStyle='#fff0ce';worldCtx.beginPath();worldCtx.arc(cx,cy,6,0,Math.PI*2);worldCtx.fill();
+ worldNodes.forEach(n=>{const d=worlds[n.world],rgb=hexToRgb(d.color),g=worldCtx.createRadialGradient(n.x-n.r*.3,n.y-n.r*.35,2,n.x,n.y,n.r*1.5);g.addColorStop(0,'#ffffff');g.addColorStop(.18,d.accent);g.addColorStop(1,d.color);worldCtx.fillStyle=g;worldCtx.shadowColor=d.accent;worldCtx.shadowBlur=discovered.has(n.world)?4:20;worldCtx.beginPath();worldCtx.arc(n.x,n.y,n.r,0,Math.PI*2);worldCtx.fill();worldCtx.shadowBlur=0;worldCtx.strokeStyle='#ffffffaa';worldCtx.lineWidth=1;worldCtx.stroke();if(discovered.has(n.world)){worldCtx.fillStyle='#fff';worldCtx.font='10px DM Sans';worldCtx.textAlign='center';worldCtx.fillText('✦',n.x,n.y+3);} });
+ worldAngle+=.003;worldFrame=requestAnimationFrame(drawWorlds);}
+function startUniverse(){if(universeStarted)return;universeStarted=true;makeNodes();drawWorlds();}
+function openWorld(index){if(modalOpen||index<0||index>11)return;selected=index;modalOpen=true;const d=worlds[index];$('worldNumber').textContent='WORLD '+String(index+1).padStart(2,'0');$('worldTitle').textContent=d.name;$('worldDescription').textContent=d.description;$('nextWorld').style.display=discovered.size===11&&!discovered.has(index)?'none':'inline-block';$('worldModal').classList.add('show');discovered.add(index);if(discovered.size===12){$('worldNumber').textContent='THE TWELFTH WORLD';$('nextWorld').style.display='none';toast('All twelve worlds are now connected.');}}
+worldCanvas.addEventListener('pointerup',e=>{if(!universeStarted||modalOpen)return;const rect=worldCanvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;let best=-1,dist=Infinity;worldNodes.forEach(n=>{const d=Math.hypot(x-n.x,y-n.y);if(d<Math.max(34,n.r+15)&&d<dist){dist=d;best=n.world;}});if(best>=0)openWorld(best);});
+$('returnOrbit').addEventListener('click',()=>{$('worldModal').classList.remove('show');modalOpen=false;if(discovered.size===12){setTimeout(()=>$('finalMessage').classList.add('show'),650);}});
+$('nextWorld').addEventListener('click',()=>{let next=-1;for(let i=0;i<12;i++){if(!discovered.has(i)){next=i;break;}}if(next>=0){$('worldModal').classList.remove('show');modalOpen=false;setTimeout(()=>openWorld(next),450);}else{$('nextWorld').style.display='none';}});
+$('finishButton').addEventListener('click',()=>{$('finalMessage').classList.remove('show');$('worldModal').classList.remove('show');showScreen('photoScreen');discovered.clear();modalOpen=false;$('enterUniverse').classList.add('show');});
+$('enterUniverse').addEventListener('click',()=>{showScreen('universeScreen');startUniverse();});
+
+// -------------------- Start and resize --------------------
+function onResize(){resize();if(universeStarted)makeNodes();}
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(onResize,120);});
+resize();loadEarthTexture();drawSpace();
+// Automatic beginning: no Next button is needed.
+setTimeout(()=>{if(!journeyStarted)startJourney();},2200);
+// Image fallback notice if the dedicated portrait is missing.
+const portraitProbe=new Image();portraitProbe.onload=()=>{};portraitProbe.onerror=()=>{console.warn('Photo not found: make sure malak.jpg is beside index.html.');};portraitProbe.src='malak.jpg';
+</script>
+</body>
+</html>
