@@ -1,1 +1,18 @@
 
+
+{
+  "tracks": [
+    {
+      "title": "Nina",
+      "src": "audio/songs/Nina.m4a"
+    },
+    {
+      "title": "Autumn in New York",
+      "src": "audio/songs/Autumn%20in%20New%20York.m4a"
+    },
+    {
+      "title": "Bloom — The Paper Kites",
+      "src": "audio/songs/Bloom%20The%20Paper%20Kites%20Live%20Acoustic%20Cover%20feat%20Silayne.m4a"
+    }
+  ]
+}
