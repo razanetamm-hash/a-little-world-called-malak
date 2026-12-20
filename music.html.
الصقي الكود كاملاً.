@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Bibliothèque Musicale | À Toi, Malak</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --cream:#f5efe3;
+  --paper:#fffaf0;
+  --brown:#513b32;
+  --muted:#9b806c;
+  --rose:#a66d70;
+  --line:#dfd1bd;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:'Cormorant Garamond',serif;
+}
+
+header {
+  text-align:center;
+  padding:55px 20px 35px;
+  background:#eee2d2;
+  border-bottom:1px solid var(--line);
+}
+
+.eyebrow {
+  font-size:12px;
+  letter-spacing:4px;
+  color:var(--rose);
+}
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,8vw,60px);
+  font-weight:500;
+  margin:15px 0 8px;
+}
+
+header p {
+  font-size:19px;
+  font-style:italic;
+  margin:0;
+}
+
+main {
+  max-width:950px;
+  margin:auto;
+  padding:30px 18px 50px;
+}
+
+.intro {
+  text-align:center;
+  margin:10px auto 35px;
+  max-width:600px;
+  font-size:19px;
+  line-height:1.6;
+}
+
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  margin:35px 0 18px;
+  font-weight:500;
+}
+
+.song {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:15px 13px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  margin-bottom:10px;
+  border-radius:5px;
+}
+
+.number {
+  color:var(--rose);
+  font-size:19px;
+  min-width:25px;
+}
+
+.song-info { flex:1; min-width:0; }
+
+.song-name {
+  font-size:20px;
+  font-weight:600;
+}
+
+.artist {
+  font-size:15px;
+  color:var(--muted);
+}
+
+.song-status {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.play {
+  border:1px solid var(--rose);
+  background:transparent;
+  color:var(--rose);
+  border-radius:50%;
+  width:39px;
+  height:39px;
+  cursor:pointer;
+  font-size:15px;
+  flex-shrink:0;
+}
+
+.play:hover, .play.active {
+  background:var(--rose);
+  color:white;
+}
+
+.player {
+  position:sticky;
+  bottom:0;
+  background:#f0e5d7;
+  border:1px solid var(--line);
+  padding:17px;
+  margin-top:30px;
+  border-radius:8px;
+  box-shadow:0 -4px 18px #513b3210;
+}
+
+.player-title {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  margin-bottom:4px;
+}
+
+.player-artist {
+  color:var(--muted);
+  font-size:15px;
+}
+
+audio {
+  width:100%;
+  margin-top:12px;
+  height:40px;
+}
+
+.empty {
+  font-size:14px;
+  color:var(--muted);
+  text-align:center;
+  margin-top:8px;
+}
+
+footer {
+  text-align:center;
+  padding:30px;
+  font-style:italic;
+  color:var(--muted);
+  font-size:17px;
+}
+
+@media(max-width:500px) {
+  .song { gap:9px; padding:12px 9px; }
+  .song-name { font-size:18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">À TOI, MALAK ✧</div>
+  <h1>La Bibliothèque Musicale</h1>
+  <p>Trente chansons, trente petites histoires.</p>
+</header>
+
+<main>
+
+  <div class="intro">
+    Bienvenue dans ton petit coin de musique française.
+    Choisis une chanson, écoute-la et découvre peu à peu
+    la beauté de la langue française.
+  </div>
+
+  <div id="library"></div>
+
+  <section class="player">
+    <div class="eyebrow">NOW PLAYING</div>
+    <div class="player-title" id="currentTitle">
+      Choisis une chanson
+    </div>
+    <div class="player-artist" id="currentArtist">
+      La musique t'attend...
+    </div>
+
+    <audio id="audioPlayer" controls preload="none">
+      Votre navigateur ne prend pas en charge l'audio.
+    </audio>
+
+    <div class="empty" id="status">
+      Sélectionne une chanson pour commencer.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made with love, for Malak ♡
+</footer>
+
+<script>
+
+/*
+  AJOUTER LES FICHIERS AUDIO :
+
+  Dépose tes fichiers dans :
+  audio/songs/
+
+  Exemple :
+  audio/songs/la-vie-en-rose.mp3
+
+  Puis renseigne le champ file de la chanson.
+*/
+
+const songs = [
+
+  {
+    title:"La Vie en Rose",
+    artist:"Édith Piaf",
+    file:""
+  },
+  {
+    title:"Les Champs-Élysées",
+    artist:"Joe Dassin",
+    file:""
+  },
+  {
+    title:"La Bohème",
+    artist:"Charles Aznavour",
+    file:""
+  },
+  {
+    title:"Sous le ciel de Paris",
+    artist:"Édith Piaf",
+    file:""
+  },
+  {
+    title:"Nathalie",
+    artist:"Gilbert Bécaud",
+    file:""
+  },
+  {
+    title:"Tous les garçons et les filles",
+    artist:"Françoise Hardy",
+    file:""
+  },
+  {
+    title:"L'été indien",
+    artist:"Joe Dassin",
+    file:""
+  },
+  {
+    title:"Milord",
+    artist:"Édith Piaf",
+    file:""
+  },
+  {
+    title:"Mistral gagnant",
+    artist:"Renaud",
+    file:""
+  },
+  {
+    title:"La Madrague",
+    artist:"Brigitte Bardot",
+    file:""
+  },
+
+  {
+    title:"Je te laisserai des mots",
+    artist:"Patrick Watson",
+    file:""
+  },
+  {
+    title:"Dernière danse",
+    artist:"Indila",
+    file:""
+  },
+  {
+    title:"La symphonie des éclairs",
+    artist:"Zaho de Sagazan",
+    file:""
+  },
+  {
+    title:"Je l'aime à mourir",
+    artist:"Francis Cabrel",
+    file:""
+  },
+  {
+    title:"Petite Marie",
+    artist:"Francis Cabrel",
+    file:""
+  },
+  {
+    title:"Dis, quand reviendras-tu ?",
+    artist:"Barbara",
+    file:""
+  },
+  {
+    title:"Quelqu'un m'a dit",
+    artist:"Carla Bruni",
+    file:""
+  },
+  {
+    title:"Sans toi",
+    artist:"Pomme",
+    file:""
+  },
+  {
+    title:"J'ai demandé à la lune",
+    artist:"Indochine",
+    file:""
+  },
+  {
+    title:"Le vent nous portera",
+    artist:"Noir Désir",
+    file:""
+  },
+
+  {
+    title:"Je veux",
+    artist:"Zaz",
+    file:""
+  },
+  {
+    title:"Alors on danse",
+    artist:"Stromae",
+    file:""
+  },
+  {
+    title:"Papaoutai",
+    artist:"Stromae",
+    file:""
+  },
+  {
+    title:"Formidable",
+    artist:"Stromae",
+    file:""
+  },
+  {
+    title:"Balance ton quoi",
+    artist:"Angèle",
+    file:""
+  },
+  {
+    title:"Tout oublier",
+    artist:"Angèle",
+    file:""
+  },
+  {
+    title:"Jour 1",
+    artist:"Louane",
+    file:""
+  },
+  {
+    title:"On était beau",
+    artist:"Louane",
+    file:""
+  },
+  {
+    title:"Moi... Lolita",
+    artist:"Alizée",
+    file:""
+  },
+  {
+    title:"Mon amour",
+    artist:"Slimane",
+    file:""
+  }
+
+];
+
+const library = document.getElementById("library");
+const player = document.getElementById("audioPlayer");
+const currentTitle = document.getElementById("currentTitle");
+const currentArtist = document.getElementById("currentArtist");
+const statusText = document.getElementById("status");
+
+const categories = [
+  {
+    name:"I. Les classiques",
+    start:0,
+    end:10
+  },
+  {
+    name:"II. Douces et poétiques",
+    start:10,
+    end:20
+  },
+  {
+    name:"III. Pop française",
+    start:20,
+    end:30
+  }
+];
+
+let activeButton = null;
+
+categories.forEach(category => {
+
+  const heading = document.createElement("h2");
+  heading.className = "section-title";
+  heading.textContent = category.name;
+  library.appendChild(heading);
+
+  songs.slice(category.start,category.end)
+    .forEach((song,index) => {
+
+      const realIndex = category.start + index;
+
+      const card = document.createElement("div");
+      card.className = "song";
+
+      const number = document.createElement("div");
+      number.className = "number";
+      number.textContent = String(realIndex + 1).padStart(2,"0");
+
+      const info = document.createElement("div");
+      info.className = "song-info";
+
+      const name = document.createElement("div");
+      name.className = "song-name";
+      name.textContent = song.title;
+
+      const artist = document.createElement("div");
+      artist.className = "artist";
+      artist.textContent = song.artist;
+
+      const songStatus = document.createElement("div");
+      songStatus.className = "song-status";
+      songStatus.textContent = song.file
+        ? "Prête à écouter"
+        : "Fichier audio à ajouter";
+
+      info.append(name,artist,songStatus);
+
+      const button = document.createElement("button");
+      button.className = "play";
+      button.textContent = "▶";
+      button.setAttribute("aria-label","Écouter " + song.title);
+
+      button.addEventListener("click", () => {
+
+        if (!song.file) {
+          currentTitle.textContent = song.title;
+          currentArtist.textContent = song.artist;
+          statusText.textContent =
+            "Le fichier audio de cette chanson n'a pas encore été ajouté.";
+          return;
+        }
+
+        if (activeButton) {
+          activeButton.classList.remove("active");
+          activeButton.textContent = "▶";
+        }
+
+        activeButton = button;
+        button.classList.add("active");
+        button.textContent = "Ⅱ";
+
+        currentTitle.textContent = song.title;
+        currentArtist.textContent = song.artist;
+        statusText.textContent = "Bonne écoute ♡";
+
+        player.src = song.file;
+        player.play().catch(() => {
+          statusText.textContent =
+            "Impossible de lire ce fichier audio.";
+        });
+
+      });
+
+      card.append(number,info,button);
+      library.appendChild(card);
+
+    });
+
+});
+
+player.addEventListener("ended", () => {
+  if (activeButton) {
+    activeButton.classList.remove("active");
+    activeButton.textContent = "▶";
+    activeButton = null;
+  }
+});
+
+player.addEventListener("pause", () => {
+  if (activeButton && !player.ended) {
+    activeButton.classList.remove("active");
+    activeButton.textContent = "▶";
+    activeButton = null;
+  }
+});
+
+</script>
+
+</body>
+</html>
