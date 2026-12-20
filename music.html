@@ -6,175 +6,168 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La Bibliothèque Musicale | À Toi, Malak</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --cream:#f5efe3;
-  --paper:#fffaf0;
-  --brown:#513b32;
-  --muted:#9b806c;
-  --rose:#a66d70;
-  --line:#dfd1bd;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
 }
-* { box-sizing:border-box; }
+
 body {
-  margin:0;
-  background:var(--cream);
-  color:var(--brown);
-  font-family:'Cormorant Garamond',serif;
+  margin: 0;
+  background: #f5eddf;
+  color: #44362d;
+  font-family: 'Cormorant Garamond', serif;
 }
+
 header {
-  text-align:center;
-  padding:55px 18px 38px;
-  background:#eee2d2;
-  border-bottom:1px solid var(--line);
+  text-align: center;
+  padding: 60px 20px 40px;
+  border-bottom: 1px solid #d8c7ad;
 }
+
 .eyebrow {
-  font-size:12px;
-  letter-spacing:4px;
-  color:var(--rose);
+  color: #ad8752;
+  letter-spacing: 5px;
+  font-size: 13px;
 }
+
 h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(34px,8vw,58px);
-  font-weight:500;
-  margin:15px 0 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 8vw, 56px);
+  font-weight: 500;
+  margin: 18px 0 10px;
 }
-header p {
-  font-size:19px;
-  font-style:italic;
-  margin:0;
+
+.subtitle {
+  color: #8a7664;
+  font-style: italic;
+  font-size: 20px;
 }
-main {
-  max-width:950px;
-  margin:auto;
-  padding:25px 16px 45px;
-}
+
 .intro {
-  text-align:center;
-  max-width:620px;
-  margin:10px auto 28px;
-  font-size:20px;
-  line-height:1.6;
+  max-width: 550px;
+  margin: 25px auto 0;
+  font-size: 19px;
+  line-height: 1.7;
 }
-.search {
-  display:block;
-  width:100%;
-  padding:13px 16px;
-  border:1px solid var(--line);
-  background:var(--paper);
-  color:var(--brown);
-  font:18px 'Cormorant Garamond',serif;
-  border-radius:5px;
-  margin:20px 0 30px;
-  outline-color:var(--rose);
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px 17px 60px;
 }
-.section-title {
-  font:500 25px 'Playfair Display',serif;
-  margin:35px 0 16px;
+
+.section {
+  margin-top: 55px;
 }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0 0 7px;
+}
+
+.section-heading p {
+  color: #8a7664;
+  font-size: 18px;
+  font-style: italic;
+  margin: 0;
+}
+
 .song {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:14px 12px;
-  background:var(--paper);
-  border:1px solid var(--line);
-  margin-bottom:9px;
-  border-radius:5px;
+  background: rgba(255,255,255,.38);
+  border: 1px solid #d8c7ad;
+  padding: 20px;
+  margin-bottom: 14px;
+  transition: .25s;
 }
+
+.song:hover {
+  background: rgba(255,255,255,.75);
+  border-color: #ad8752;
+}
+
+.song-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .number {
-  color:var(--rose);
-  font-size:19px;
-  min-width:25px;
+  color: #ad8752;
+  font-size: 21px;
 }
-.song-info { flex:1; min-width:0; }
-.song-name { font-size:20px; font-weight:600; }
-.artist { font-size:15px; color:var(--muted); }
-.play {
-  border:1px solid var(--rose);
-  background:transparent;
-  color:var(--rose);
-  border-radius:50%;
-  width:40px;
-  height:40px;
-  cursor:pointer;
-  font-size:16px;
-  flex-shrink:0;
+
+.song-info {
+  flex: 1;
 }
-.play:hover { background:var(--rose); color:white; }
-.player {
-  background:#f0e5d7;
-  border:1px solid var(--line);
-  padding:18px;
-  margin-top:30px;
-  border-radius:8px;
+
+.song h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0;
 }
-.player-title {
-  font:500 22px 'Playfair Display',serif;
-  margin:8px 0 3px;
+
+.artist {
+  color: #8a7664;
+  font-size: 16px;
+  margin-top: 3px;
 }
-.player-artist { color:var(--muted); font-size:16px; }
-iframe {
-  width:100%;
-  aspect-ratio:16/9;
-  border:0;
-  border-radius:6px;
-  margin-top:15px;
-  background:#e5d8c8;
+
+.description {
+  border-top: 1px solid #e7ddcf;
+  margin-top: 15px;
+  padding-top: 12px;
+  font-size: 17px;
+  line-height: 1.5;
 }
-.lesson {
-  margin-top:18px;
-  padding:17px;
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:6px;
+
+.english {
+  color: #8a7664;
+  font-style: italic;
+  margin-top: 5px;
 }
-.lesson h3 {
-  font:500 20px 'Playfair Display',serif;
-  margin:0 0 12px;
+
+.youtube-button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 18px;
+  background: #44362d;
+  color: #f5eddf;
+  text-decoration: none;
+  font-size: 16px;
+  border: 1px solid #44362d;
+  transition: .2s;
 }
-.lesson p {
-  font-size:18px;
-  line-height:1.5;
-  margin:8px 0;
+
+.youtube-button:hover {
+  background: transparent;
+  color: #44362d;
 }
-.lesson strong { color:var(--rose); }
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:14px;
-}
-.action {
-  border:1px solid var(--rose);
-  background:transparent;
-  color:var(--rose);
-  padding:9px 15px;
-  font:16px 'Cormorant Garamond',serif;
-  cursor:pointer;
-  border-radius:4px;
-}
-.action:hover { background:var(--rose); color:white; }
-.message {
-  text-align:center;
-  color:var(--muted);
-  font-size:16px;
-  margin-top:12px;
-}
+
 footer {
-  text-align:center;
-  padding:30px;
-  color:var(--muted);
-  font-style:italic;
-  font-size:18px;
+  text-align: center;
+  padding: 35px 15px 50px;
+  border-top: 1px solid #d8c7ad;
+  color: #8a7664;
+  font-style: italic;
+  font-size: 18px;
 }
-@media(max-width:500px) {
-  .song { gap:9px; padding:12px 9px; }
-  .song-name { font-size:18px; }
-  .number { min-width:22px; }
+
+footer strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  color: #44362d;
+  font-weight: 500;
+  margin-top: 10px;
 }
 </style>
 </head>
@@ -182,406 +175,158 @@ footer {
 <body>
 
 <header>
-  <div class="eyebrow">À TOI, MALAK ✧</div>
-  <h1>La Bibliothèque Musicale</h1>
-  <p>Trente chansons, trente petites histoires.</p>
-</header>
+  <div class="eyebrow">À TOI, MALAK</div>
 
-<main>
-  <div class="intro">
-    Bienvenue dans ton petit coin de musique française.
-    Choisis une chanson, écoute-la et découvre peu à peu
-    la beauté de la langue française.
+  <h1>La Bibliothèque Musicale</h1>
+
+  <div class="subtitle">
+    Une petite collection de chansons françaises ♡
   </div>
 
-  <input
-    class="search"
-    id="search"
-    type="search"
-    placeholder="Rechercher une chanson ou un artiste..."
-    aria-label="Rechercher une chanson"
-  >
+  <p class="intro">
+    La musique est une autre façon de découvrir une langue.
+    Chaque chanson est une petite histoire,
+    chaque mélodie un nouveau souvenir.
+  </p>
+</header>
 
-  <div id="library"></div>
-
-  <section class="player" id="player">
-    <div class="eyebrow">TON MOMENT MUSICAL ♡</div>
-    <div class="player-title" id="currentTitle">Choisis une chanson</div>
-    <div class="player-artist" id="currentArtist">La musique t'attend...</div>
-
-    <div id="videoArea" class="message">
-      Sélectionne une chanson pour commencer.
-    </div>
-
-    <div class="lesson" id="lesson" hidden>
-      <h3>Un peu de français</h3>
-      <p><strong>En français :</strong> <span id="meaningFr"></span></p>
-      <p><strong>In English:</strong> <span id="meaningEn"></span></p>
-      <div class="actions">
-        <button class="action" id="speakButton">Écouter la prononciation ♫</button>
-        <button class="action" id="youtubeButton">Ouvrir sur YouTube ↗</button>
-      </div>
-    </div>
-
-    <div class="message" id="status">
-      Bonne écoute ♡
-    </div>
-  </section>
-</main>
+<main id="musicLibrary"></main>
 
 <footer>
-  Made with love, for Malak ♡
+  Une chanson, un souvenir, un nouveau mot...
+  <strong>Avec affection, pour Malak ♡</strong>
 </footer>
 
 <script>
-const songs = [
-  {
-    title:"La Vie en Rose",
-    artist:"Édith Piaf",
-    id:"-0KvBnIvTFs",
-    fr:"Une chanson sur l'amour et la beauté du monde lorsqu'on est amoureux.",
-    en:"A song about love and how beautiful the world can feel when you are in love."
-  },
-  {
-    title:"Les Champs-Élysées",
-    artist:"Joe Dassin",
-    id:"bb-DKKRN4o8",
-    fr:"Une promenade joyeuse dans Paris, pleine de rencontres et de bonne humeur.",
-    en:"A joyful walk through Paris, filled with unexpected encounters and happiness."
-  },
-  {
-    title:"La Bohème",
-    artist:"Charles Aznavour",
-    id:"LmrUeGogRbI",
-    fr:"Un souvenir nostalgique de la jeunesse et de la vie artistique à Paris.",
-    en:"A nostalgic memory of youth and artistic life in Paris."
-  },
-  {
-    title:"Sous le ciel de Paris",
-    artist:"Édith Piaf",
-    id:"SC06NyI6KKU",
-    fr:"Un portrait poétique de Paris et de ses habitants.",
-    en:"A poetic portrait of Paris and the people who live there."
-  },
-  {
-    title:"Nathalie",
-    artist:"Gilbert Bécaud",
-    id:"3-eXFQyA3Wc",
-    fr:"Une rencontre et une promenade dans la ville de Moscou.",
-    en:"A meeting and a journey through the city of Moscow."
-  },
-  {
-    title:"Tous les garçons et les filles",
-    artist:"Françoise Hardy",
-    id:"R74i4AWyAIY",
-    fr:"Une réflexion douce et mélancolique sur la solitude et les sentiments.",
-    en:"A gentle, melancholic reflection on loneliness and feelings."
-  },
-  {
-    title:"L'été indien",
-    artist:"Joe Dassin",
-    search:"Joe Dassin L'été indien",
-    fr:"Un souvenir d'amour associé à une belle saison et à un moment passé.",
-    en:"A memory of love connected to a beautiful season and a moment in the past."
-  },
-  {
-    title:"Milord",
-    artist:"Édith Piaf",
-    search:"Edith Piaf Milord",
-    fr:"Une histoire de rencontre, de compassion et de réconfort.",
-    en:"A story about an encounter, compassion and comfort."
-  },
-  {
-    title:"Mistral gagnant",
-    artist:"Renaud",
-    search:"Renaud Mistral gagnant",
-    fr:"Un souvenir tendre de l'enfance et du temps qui passe.",
-    en:"A tender memory of childhood and the passage of time."
-  },
-  {
-    title:"La Madrague",
-    artist:"Brigitte Bardot",
-    search:"Brigitte Bardot La Madrague",
-    fr:"Une chanson paisible inspirée par la mer et les souvenirs d'été.",
-    en:"A peaceful song inspired by the sea and summer memories."
-  },
-  {
-    title:"Je te laisserai des mots",
-    artist:"Patrick Watson",
-    id:"mcdO9UP0hp8",
-    fr:"Une chanson délicate sur les mots, les souvenirs et la présence d'une personne.",
-    en:"A delicate song about words, memories and the presence of someone."
-  },
-  {
-    title:"Dernière danse",
-    artist:"Indila",
-    id:"K5KAc5CoCuk",
-    fr:"Une chanson dramatique sur les épreuves, la solitude et la recherche d'espoir.",
-    en:"A dramatic song about difficulties, loneliness and the search for hope."
-  },
-  {
-    title:"La symphonie des éclairs",
-    artist:"Zaho de Sagazan",
-    id:"pgo59FkF_5g",
-    fr:"Une métaphore poétique sur la sensibilité et la force intérieure.",
-    en:"A poetic metaphor about sensitivity and inner strength."
-  },
-  {
-    title:"Je l'aime à mourir",
-    artist:"Francis Cabrel",
-    id:"WRHZoMq3TXc",
-    fr:"Une déclaration d'amour profonde et pleine de tendresse.",
-    en:"A deep and tender declaration of love."
-  },
-  {
-    title:"Petite Marie",
-    artist:"Francis Cabrel",
-    search:"Francis Cabrel Petite Marie",
-    fr:"Une chanson intime qui exprime l'affection et l'attachement.",
-    en:"An intimate song expressing affection and emotional attachment."
-  },
-  {
-    title:"Dis, quand reviendras-tu ?",
-    artist:"Barbara",
-    id:"nUE80DTNxK4",
-    fr:"Une chanson mélancolique sur l'attente et l'absence.",
-    en:"A melancholic song about waiting and missing someone."
-  },
-  {
-    title:"Quelqu'un m'a dit",
-    artist:"Carla Bruni",
-    id:"EelX_LwPHbA",
-    fr:"Une chanson douce sur les rumeurs, l'amour et l'incertitude.",
-    en:"A gentle song about rumours, love and uncertainty."
-  },
-  {
-    title:"Sans toi",
-    artist:"Pomme",
-    search:"Pomme Sans toi",
-    fr:"Une chanson sensible qui explore l'absence et les émotions.",
-    en:"A sensitive song exploring absence and emotions."
-  },
-  {
-    title:"J'ai demandé à la lune",
-    artist:"Indochine",
-    id:"KAOmC5qT02w",
-    fr:"Une chanson poétique sur les questions, les rêves et les sentiments.",
-    en:"A poetic song about questions, dreams and feelings."
-  },
-  {
-    title:"Le vent nous portera",
-    artist:"Noir Désir",
-    search:"Noir Désir Le vent nous portera",
-    fr:"Une réflexion poétique sur le temps, le changement et l'avenir.",
-    en:"A poetic reflection on time, change and the future."
-  },
-  {
-    title:"Je veux",
-    artist:"Zaz",
-    search:"Zaz Je veux",
-    fr:"Une chanson qui valorise la simplicité, la liberté et les choses essentielles.",
-    en:"A song celebrating simplicity, freedom and the things that truly matter."
-  },
-  {
-    title:"Alors on danse",
-    artist:"Stromae",
-    id:"VHoT4N43jK8",
-    fr:"Une chanson rythmée qui parle des difficultés de la vie quotidienne.",
-    en:"A rhythmic song about the difficulties of everyday life."
-  },
-  {
-    title:"Papaoutai",
-    artist:"Stromae",
-    id:"oiKj0Z_Xnjc",
-    fr:"Une chanson qui aborde la question de l'absence d'un père.",
-    en:"A song that explores the absence of a father."
-  },
-  {
-    title:"Formidable",
-    artist:"Stromae",
-    id:"S_xH7noaqTA",
-    fr:"Une chanson qui explore les émotions humaines et les relations.",
-    en:"A song exploring human emotions and relationships."
-  },
-  {
-    title:"Balance ton quoi",
-    artist:"Angèle",
-    id:"Hi7Rx3En7-k",
-    fr:"Une chanson qui critique les préjugés et les comportements sexistes.",
-    en:"A song criticising prejudice and sexist behaviour."
-  },
-  {
-    title:"Tout oublier",
-    artist:"Angèle",
-    search:"Angèle Tout oublier",
-    fr:"Une chanson pop sur le bonheur, les apparences et la société.",
-    en:"A pop song about happiness, appearances and society."
-  },
-  {
-    title:"Jour 1",
-    artist:"Louane",
-    search:"Louane Jour 1",
-    fr:"Une chanson romantique qui évoque les débuts d'une histoire.",
-    en:"A romantic song about the beginning of a story."
-  },
-  {
-    title:"On était beau",
-    artist:"Louane",
-    search:"Louane On était beau",
-    fr:"Une chanson nostalgique sur les souvenirs et les moments partagés.",
-    en:"A nostalgic song about memories and moments shared."
-  },
-  {
-    title:"Moi... Lolita",
-    artist:"Alizée",
-    id:"QpbHdIrtpNo",
-    fr:"Une chanson pop qui joue avec un personnage et son image.",
-    en:"A pop song built around a character and the image she presents."
-  },
-  {
-    title:"Mon amour",
-    artist:"Slimane",
-    id:"bal8oESDH7s",
-    fr:"Une chanson émotionnelle sur l'amour et le désir de rester proche.",
-    en:"An emotional song about love and the desire to stay close."
-  }
+const collections = [
+
+{
+ title: "I. Les Classiques",
+ subtitle: "Les chansons qui traversent le temps",
+ songs: [
+  ["La Vie en Rose","Édith Piaf","Une chanson sur la beauté de l'amour.","A song about the beauty of love."],
+  ["Les Champs-Élysées","Joe Dassin","Une promenade joyeuse dans Paris.","A cheerful walk through Paris."],
+  ["La Bohème","Charles Aznavour","Un souvenir nostalgique de la jeunesse.","A nostalgic memory of youth."],
+  ["Sous le ciel de Paris","Édith Piaf","Un portrait poétique de Paris.","A poetic portrait of Paris."],
+  ["Nathalie","Gilbert Bécaud","Une histoire de rencontre et de découverte.","A story of meeting and discovery."],
+  ["Tous les garçons et les filles","Françoise Hardy","Une chanson sur la solitude et les sentiments.","A song about loneliness and feelings."],
+  ["L'été indien","Joe Dassin","Un souvenir d'amour et de douceur.","A memory of love and tenderness."],
+  ["Milord","Édith Piaf","Une histoire pleine de caractère.","A story full of character."],
+  ["Mistral gagnant","Renaud","Un souvenir tendre de l'enfance.","A tender memory of childhood."],
+  ["La Madrague","Brigitte Bardot","Une chanson inspirée par la mer et l'été.","A song inspired by the sea and summer."]
+ ]
+},
+
+{
+ title: "II. Douces et Poétiques",
+ subtitle: "Des mots délicats et des émotions",
+ songs: [
+  ["Je te laisserai des mots","Patrick Watson","Une chanson autour des mots et des souvenirs.","A song about words and memories."],
+  ["Dernière danse","Indila","Une chanson sur les émotions et les épreuves.","A song about emotions and challenges."],
+  ["La symphonie des éclairs","Zaho de Sagazan","Une chanson sur la sensibilité et la force intérieure.","A song about sensitivity and inner strength."],
+  ["Je l'aime à mourir","Francis Cabrel","Une déclaration pleine de tendresse.","A tender declaration."],
+  ["Petite Marie","Francis Cabrel","Une chanson dédiée à une personne chère.","A song dedicated to someone dear."],
+  ["Dis, quand reviendras-tu ?","Barbara","Une chanson sur l'attente et l'absence.","A song about waiting and absence."],
+  ["Quelqu'un m'a dit","Carla Bruni","Une chanson douce sur les sentiments.","A gentle song about feelings."],
+  ["Sans toi","Pomme","Une chanson sensible sur les souvenirs.","A sensitive song about memories."],
+  ["J'ai demandé à la lune","Indochine","Une chanson mystérieuse et poétique.","A mysterious and poetic song."],
+  ["Le vent nous portera","Noir Désir","Une réflexion sur le temps qui passe.","A reflection on the passing of time."]
+ ]
+},
+
+{
+ title: "III. La Pop Française",
+ subtitle: "Une touche moderne et pleine de vie",
+ songs: [
+  ["Je veux","Zaz","Une chanson qui célèbre la liberté.","A song celebrating freedom."],
+  ["Alors on danse","Stromae","Une chanson sur les difficultés de la vie.","A song about life's difficulties."],
+  ["Papaoutai","Stromae","Une chanson qui aborde l'absence d'un père.","A song about a father's absence."],
+  ["Formidable","Stromae","Une chanson sur la solitude et les apparences.","A song about loneliness and appearances."],
+  ["Balance ton quoi","Angèle","Une chanson contre le sexisme.","A song against sexism."],
+  ["Tout oublier","Angèle & Roméo Elvis","Une chanson pop sur le bonheur.","A pop song about happiness."],
+  ["Jour 1","Louane","Une chanson sur le début d'une histoire.","A song about the beginning of a story."],
+  ["On était beau","Louane","Une chanson nostalgique sur les souvenirs.","A nostalgic song about memories."],
+  ["Moi... Lolita","Alizée","Un classique de la pop française.","A French pop classic."],
+  ["Mon amour","Slimane","Une chanson expressive sur les sentiments.","An expressive song about feelings."]
+ ]
+}
+
 ];
 
-const library = document.getElementById("library");
-const searchInput = document.getElementById("search");
-const videoArea = document.getElementById("videoArea");
-const titleBox = document.getElementById("currentTitle");
-const artistBox = document.getElementById("currentArtist");
-const statusBox = document.getElementById("status");
-const lesson = document.getElementById("lesson");
+const library = document.getElementById("musicLibrary");
 
-let selectedSong = null;
+collections.forEach((section) => {
 
-const categories = [
-  {name:"I. Les classiques",start:0,end:10},
-  {name:"II. Douces et poétiques",start:10,end:20},
-  {name:"III. Pop française",start:20,end:30}
-];
+  const sectionElement = document.createElement("section");
+  sectionElement.className = "section";
 
-function renderLibrary(filter="") {
-  library.innerHTML = "";
+  const heading = document.createElement("div");
+  heading.className = "section-heading";
 
-  categories.forEach(category => {
-    const matches = songs
-      .map((song,index) => ({...song,index}))
-      .filter(item =>
-        item.index >= category.start &&
-        item.index < category.end &&
-        (item.title + " " + item.artist)
-          .toLowerCase().includes(filter.toLowerCase())
-      );
+  const title = document.createElement("h2");
+  title.textContent = section.title;
 
-    if (!matches.length) return;
+  const subtitle = document.createElement("p");
+  subtitle.textContent = section.subtitle;
 
-    const heading = document.createElement("h2");
-    heading.className = "section-title";
-    heading.textContent = category.name;
-    library.appendChild(heading);
+  heading.append(title, subtitle);
+  sectionElement.appendChild(heading);
 
-    matches.forEach(song => {
-      const card = document.createElement("div");
-      card.className = "song";
+  section.songs.forEach((song, index) => {
 
-      const number = document.createElement("div");
-      number.className = "number";
-      number.textContent = String(song.index + 1).padStart(2,"0");
+    const [songName, artist, french, english] = song;
 
-      const info = document.createElement("div");
-      info.className = "song-info";
+    const card = document.createElement("article");
+    card.className = "song";
 
-      const name = document.createElement("div");
-      name.className = "song-name";
-      name.textContent = song.title;
+    const songHeader = document.createElement("div");
+    songHeader.className = "song-header";
 
-      const artist = document.createElement("div");
-      artist.className = "artist";
-      artist.textContent = song.artist;
+    const number = document.createElement("div");
+    number.className = "number";
+    number.textContent = String(index + 1).padStart(2, "0");
 
-      info.append(name,artist);
+    const info = document.createElement("div");
+    info.className = "song-info";
 
-      const button = document.createElement("button");
-      button.className = "play";
-      button.textContent = "▶";
-      button.setAttribute("aria-label","Écouter " + song.title);
-      button.addEventListener("click",() => selectSong(song));
+    const name = document.createElement("h3");
+    name.textContent = songName;
 
-      card.append(number,info,button);
-      library.appendChild(card);
-    });
+    const artistElement = document.createElement("div");
+    artistElement.className = "artist";
+    artistElement.textContent = artist;
+
+    info.append(name, artistElement);
+    songHeader.append(number, info);
+
+    const description = document.createElement("div");
+    description.className = "description";
+
+    const fr = document.createElement("div");
+    fr.textContent = french;
+
+    const en = document.createElement("div");
+    en.className = "english";
+    en.textContent = english;
+
+    description.append(fr, en);
+
+    const link = document.createElement("a");
+    link.className = "youtube-button";
+    link.textContent = "♫ Écouter sur YouTube";
+
+    const query = encodeURIComponent(songName + " " + artist);
+
+    link.href = "https://www.youtube.com/search?q=" + query;
+    link.target = "_self";
+
+    card.append(songHeader, description, link);
+    sectionElement.appendChild(card);
   });
-}
 
-function getYoutubeUrl(song) {
-  if (song.id) {
-    return "https://www.youtube.com/watch?v=" + song.id;
-  }
-  return "https://www.youtube.com/results?search_query=" +
-    encodeURIComponent(song.search || (song.title + " " + song.artist));
-}
-
-function selectSong(song) {
-  selectedSong = song;
-
-  titleBox.textContent = song.title;
-  artistBox.textContent = song.artist;
-
-  document.getElementById("meaningFr").textContent = song.fr;
-  document.getElementById("meaningEn").textContent = song.en;
-
-  lesson.hidden = false;
-
-  if (song.id) {
-    videoArea.innerHTML = `
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/${song.id}"
-        title="YouTube player"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>`;
-    statusBox.textContent = "Bonne écoute ♡";
-  } else {
-    videoArea.innerHTML = `
-      <div class="message">
-        Cette chanson n'a pas encore de vidéo intégrée.
-        Ouvre YouTube pour choisir une version.
-      </div>`;
-    statusBox.textContent = "Choisis une version sur YouTube.";
-  }
-}
-
-document.getElementById("youtubeButton").addEventListener("click",() => {
-  if (!selectedSong) return;
-  window.open(getYoutubeUrl(selectedSong),"_blank","noopener");
+  library.appendChild(sectionElement);
 });
 
-document.getElementById("speakButton").addEventListener("click",() => {
-  if (!selectedSong) return;
-
-  if (!("speechSynthesis" in window)) {
-    statusBox.textContent = "La prononciation n'est pas disponible sur ce navigateur.";
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(selectedSong.fr);
-  utterance.lang = "fr-FR";
-  utterance.rate = 0.85;
-
-  window.speechSynthesis.speak(utterance);
-  statusBox.textContent = "Écoute bien la prononciation française ♡";
-});
-
-searchInput.addEventListener("input",event => {
-  renderLibrary(event.target.value);
-});
-
-renderLibrary();
 </script>
 
 </body>
